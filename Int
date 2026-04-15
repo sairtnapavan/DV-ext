@@ -1,0 +1,542 @@
+experiment 1
+
+Description: 
+What is a Histogram? 
+A histogram is a graphical representation of the distribution of numerical data. 
+Purpose 
+• Shows how data is spread across different ranges (bins). 
+• Helps identify: 
+o Shape of distribution 
+o Skewness (left/right) 
+o Presence of outliers 
+o Central tendency 
+o Spread/variability 
+How It Works 
+• The data is divided into intervals called bins. 
+• The height of each bar represents the frequency of observations in that bin. 
+When to Use a Histogram? 
+• When analyzing continuous numerical data. 
+• To study: 
+o Temperature variations 
+o Age distribution 
+o Exam scores 
+o Sensor readings 
+o Sales patterns 
+Types of Histograms 
+Simple Histogram 
+Shows frequency of a single continuous variable. 
+Colored Histogram 
+Shows distribution with colors for better appearance. 
+ 
+ 10 
+III YEAR, II SEM, Department of CSE(AI & ML) Data Visualization Lab  
+ 
+Histogram with Density Curve 
+Combines histogram + probability density for smooth distribution. 
+Grouped / Faceted Histogram 
+Separate histograms for each category (e.g., species). 
+1. a) Load VADeaths(Death Rates in Virginia)dataset in R and visualize the data using 
+different histograms. 
+Program: 
+# Load the dataset 
+data("VADeaths") 
+VADeaths 
+# Convert the VADeaths matrix to a vector (histograms require numeric vector) 
+va_vec <- as.vector(VADeaths) 
+# 1. Basic Histogram 
+hist(va_vec, 
+main = "Basic Histogram of VADeaths", 
+xlab = "Death Rates", 
+col = "lightblue", 
+border = "black") 
+# 2. Histogram with Density Curve 
+hist(va_vec, 
+main = "Histogram with Density Curve", 
+xlab = "Death Rates", 
+col = "lightgreen", 
+freq = FALSE, # Shows density instead of count 
+border = "black") 
+# Add density line 
+lines(density(va_vec), col = "red", lwd = 2) 
+# 3. Colored Histogram (Rainbow) 
+hist(va_vec, 
+main = "Colored Histogram (Rainbow)", 
+xlab = "Death Rates", 
+ 11 
+III YEAR, II SEM, Department of CSE(AI & ML) Data Visualization Lab  
+ 
+col = rainbow(10), 
+border = "black") 
+Output: 
+ 
+ 
+ 
+experiment2 :
+
+
+Description: 
+What is a Line Chart? 
+A line chart is a graphical tool used to show how a numeric variable changes over time or 
+across a continuous range. 
+Purpose of Line Chart 
+Line charts help visualize: 
+• Trends (increase, decrease) 
+• Seasonality (repeating patterns) 
+• Fluctuations (ups and downs) 
+• Comparison of multiple variables 
+• Forecasting patterns 
+When to Use a Line Chart? 
+Use a line chart when: 
+• Data is time-series (daily temperature, monthly sales, yearly rainfall) 
+• Observations occur in sequence 
+• You want to highlight changes over time 
+Characteristics of Line Charts 
+• Data points are connected by straight lines 
+• X-axis → time or sequence 
+• Y-axis → numeric value 
+• Can display single or multiple lines 
+2a. Load AirPassengers dataset in R and visualize the data using line chart that shows 
+increase in air passengers over given time period. 
+Program: 
+# Load the built-in AirPassengers dataset 
+data("AirPassengers") 
+# Print the dataset (optional) 
+AirPassengers 
+ 15 
+III YEAR, II SEM, Department of CSE(AI & ML) Data Visualization Lab  
+ 
+# Line Chart of Air Passengers 
+plot(AirPassengers, 
+main = "Monthly Air Passengers (1949–1960)", 
+xlab = "Year", 
+ylab = "Number of Passengers", 
+col = "blue", 
+type = "l", 
+lwd = 2) 
+Output:
+
+2b.1. b) Load air quality dataset in R and visualize La Guardia Airport’s dialy maximum 
+temperature using histogram. 
+Program: 
+# Load the built-in dataset 
+data("airquality") 
+# Display first few rows (optional) 
+head(airquality) 
+# Extract the maximum daily temperature 
+temp_values <- airquality$Temp 
+# Histogram of Daily Max Temperature 
+hist(temp_values, 
+main = "Histogram of Daily Maximum Temperature\n(LaGuardia Airport, 1973)", 
+xlab = "Temperature (°F)", 
+col = "skyblue", 
+border = "black") 
+
+
+experiment 3:
+Description: 
+What is a Bar Graph? 
+A bar graph (or bar chart) displays categorical data using rectangular bars whose height 
+represents a value such as: 
+• Count 
+• Frequency 
+• Average 
+• Percentage 
+Bar graphs are one of the most commonly used visualizations for comparing categories. 
+Purpose of Bar Graph 
+Bar graphs are useful to: 
+• Compare values across categories 
+• Visualize distribution of categorical variables 
+• Show rankings 
+• Highlight differences between groups 
+• Represent discrete (not continuous) data 
+Types of Bar Graphs 
+1. Simple Bar Graph – one variable vs its frequencies 
+2. Grouped Bar Graph – comparison of multiple groups 
+3. Stacked Bar Graph – stacks values on top of each other 
+4. Horizontal Bar Graph – when category names are long 
+5. Colored Bar Graph – visually appealing 
+6. ggplot2 Bar Graph – advanced styling 
+3. a) Load iris dataset in R, visualize the data using different Bar Charts and also 
+demonstrate the use of stacked plots. 
+Program: 
+# Load the iris dataset 
+data(iris) 
+ 17 
+III YEAR, II SEM, Department of CSE(AI & ML) Data Visualization Lab  
+ 
+# Bar Chart 1: Count of Each Species (Base R) 
+species_counts <- table(iris$Species) 
+barplot(species_counts, 
+main = "Count of Iris Species", 
+xlab = "Species", 
+ylab = "Count", 
+col = c("tomato", "skyblue", "lightgreen")) 
+# Bar Chart 2: ggplot2 Bar Chart (Counts) 
+library(ggplot2) 
+ggplot(iris, aes(x = Species)) + 
+geom_bar(fill = "steelblue") + 
+labs(title = "Number of Samples per Species", 
+x = "Species", 
+y = "Count") 
+# Stacked Bar Plot (Base R + Petal Length Groups) 
+iris$PetalGroup <- cut(iris$Petal.Length, breaks = 3) 
+stack_data <- table(iris$Species, iris$PetalGroup) 
+barplot(stack_data, 
+main = "Stacked Bar Plot of Petal Length Groups by Species", 
+xlab = "Species", 
+ylab = "Count", 
+col = c("pink", "lightblue", "lightgreen"), 
+legend = TRUE)
+output:
+
+
+
+experiment 4:
+Description: 
+What is a Box Plot? 
+A box plot (also called box-and-whisker plot) is a statistical graph used to visualize the 
+distribution of numeric data. 
+It shows: 
+• Minimum 
+• First Quartile (Q1) 
+• Median (Q2) 
+• Third Quartile (Q3) 
+• Maximum 
+• Outliers 
+Purpose of a Box Plot 
+Box plots help to: 
+• Understand data spread 
+• Compare distributions between categories 
+• Detect outliers 
+• See skewness 
+• Compare multiple groups side-by-side 
+When to Use a Box Plot? 
+Use a box plot when you want to compare: 
+• Different groups (e.g., species in iris dataset) 
+• Before/after treatment 
+• Multiple numerical distributions 
+How to Read a Box Plot 
+• Box → middle 50% of data (IQR: Q1 to Q3) 
+• Line inside box → median 
+• Whiskers → spread of data 
+ 
+ 21 
+III YEAR, II SEM, Department of CSE(AI & ML) Data Visualization Lab  
+ 
+• Dots → outliers 
+4. a) Load iris dataset in R, visualize the data using different Box plots including group 
+by option and also use color palette to represent species. 
+Program: 
+# Load dataset 
+data(iris) 
+# 1. Boxplot of Sepal Length grouped by Species (Base R) 
+boxplot(Sepal.Length ~ Species, 
+data = iris, 
+main = "Sepal Length by Species", 
+xlab = "Species", 
+ylab = "Sepal Length", 
+col = c("tomato", "skyblue", "lightgreen")) 
+# 2. Boxplot of Petal Length grouped by Species (Base R) 
+boxplot(Petal.Length ~ Species, 
+data = iris, 
+main = "Petal Length by Species", 
+xlab = "Species", 
+ylab = "Petal Length", 
+col = c("gold", "orchid", "lightblue")) 
+# 3. Boxplot with Color Palette (ggplot2) 
+library(ggplot2) 
+ggplot(iris, aes(x = Species, y = Sepal.Width, fill = Species)) + 
+geom_boxplot() + 
+scale_fill_brewer(palette = "Set2") + 
+labs(title = "Sepal Width by Species", 
+x = "Species", 
+y = "Sepal Width") 
+Output: 
+
+
+experiment 5:
+III YEAR, II SEM, Department of CSE(AI & ML) Data Visualization Lab  
+ 
+b) Load air quality dataset in R and visualize air quality parameters using box plots. 
+Program: 
+# Load the dataset 
+data("airquality") 
+# 1. Boxplot of Ozone 
+boxplot(airquality$Ozone, 
+main = "Boxplot of Ozone Concentration", 
+ylab = "Ozone (ppb)", 
+col = "skyblue") 
+# 2. Boxplot of Solar Radiation 
+boxplot(airquality$Solar.R, 
+main = "Boxplot of Solar Radiation", 
+ylab = "Solar Radiation", 
+col = "gold") 
+# 3. Boxplot of Wind Speed 
+boxplot(airquality$Wind, 
+main = "Boxplot of Wind Speed", 
+ylab = "Wind (mph)", 
+col = "lightgreen") 
+# 4. Boxplot of Temperature 
+boxplot(airquality$Temp, 
+main = "Boxplot of Daily Maximum Temperature", 
+ylab = "Temperature (°F)", 
+col = "tomato") 
+Output: 
+ 
+ 
+ 
+experiment 6:
+
+Description: 
+A mosaic plot is a graphical method to visualize relationships between two or more 
+categorical variables. 
+It divides a rectangle into smaller rectangles, where: 
+• The width of each section represents the proportion of one category 
+• The height represents the proportion of another category 
+• The area of each rectangle shows the frequency of that category combination 
+Why Mosaic Plot? 
+• Best for categorical data 
+• Displays joint distribution of variables 
+• Shows association, dependency, or imbalance between categories 
+• Useful in statistics, data exploration, and categorical analysis 
+Mosaic Plot is used for: 
+• Gender vs Hair Color 
+• Department vs Pass/Fail 
+• Region vs Product Category 
+• Any categorical cross-tabulation 
+7. Load HairEyeColor dataset in R and plot categorical data using mosaic plot. 
+Program: 
+# Load the HairEyeColor dataset 
+data("HairEyeColor") 
+# Display structure of dataset 
+str(HairEyeColor) 
+# Convert the dataset to a data frame for easier handling 
+hair_eye_df <- as.data.frame(HairEyeColor) 
+# Print first few rows 
+head(hair_eye_df) 
+# Mosaic Plot 
+ 
+ 
+ 31 
+III YEAR, II SEM, Department of CSE(AI & ML) Data Visualization Lab  
+ 
+mosaicplot( 
+HairEyeColor, 
+main = "Mosaic Plot of Hair and Eye Color by Sex", 
+xlab = "Hair Color", 
+ylab = "Eye Color", 
+color = TRUE,  # Add colors automatically 
+las = 1, # Horizontal axis labels 
+border = "gray40" # Border color 
+) 
+Output: 
+
+
+
+experiment 7:
+
+11. Make use of correlogram to visualize data in correlation matrices for iris dataset. 
+Description: 
+A correlogram is a graphical tool used to visualize the correlation matrix of a dataset. 
+It displays how strongly pairs of numerical variables are related to each other. 
+How It Works 
+• Each cell in the correlogram represents the correlation value between two variables. 
+• Colors indicate the strength and direction of correlation: 
+o Dark/strong colors → high correlation 
+o Light colors → low or no correlation 
+o One color (e.g., blue) → positive correlation 
+o Opposite color (e.g., red) → negative correlation 
+Why It Is Used 
+• To quickly identify patterns between variables 
+• To detect strong relationships (positive or negative) 
+• To spot multicollinearity before building ML models 
+• To understand structure in numerical datasets 
+Common Uses 
+• Data exploration 
+• Feature selection 
+• Statistical analysis 
+• Visualizing relationships in datasets like iris, mtcars, diamonds, etc. 
+11. Make use of correlogram to visualize data in correlation matrices for iris dataset. 
+Program: 
+# Install corrplot (if needed) 
+install.packages("corrplot") 
+# Load library 
+library(corrplot) 
+# Load iris dataset 
+data(iris) 
+ 43 
+III YEAR, II SEM, Department of CSE(AI & ML) Data Visualization Lab  
+ 
+# Use only numeric columns 
+iris_num <- iris[, 1:4] 
+# Compute correlation matrix 
+cor_matrix <- cor(iris_num) 
+# Correlogram Visualization 
+corrplot( 
+cor_matrix, 
+method = "color",  # Color tiles 
+type = "upper", # Upper triangle 
+addCoef.col = "black", # Add correlation values 
+tl.col = "black", # Variable label color 
+tl.srt = 45, # Label rotation 
+col = colorRampPalette(c("blue", "white", "red"))(200), 
+main = "Correlogram for Iris Dataset" 
+) 
+Output:
+
+
+experiment 8:
+
+Description: 
+A pie chart is a circular chart divided into slices, where each slice represents a proportion 
+or percentage of a whole. 
+It is used when you want to show how different categories contribute to a total. 
+What Pie Charts Show 
+• Distribution of categories 
+• Percentage composition 
+• Comparison of parts within a whole 
+How Pie Charts Work 
+1. Total value is calculated from all categories. 
+2. Each category’s value is converted into a percentage. 
+3. The circle is split into slices based on these percentages. 
+4. Colors are used to distinguish between categories. 
+When Pie Charts Are Useful 
+• Representing proportions (e.g., sales share, population distribution) 
+• Visualizing simple categorical data 
+• Showing parts-to-whole relationships 
+Limitations 
+• Not ideal when there are many categories 
+• Hard to compare similar-sized slices 
+• Better for simple, high-level summaries 
+13. Use some sample data and implement Pie Chart using R 
+Program: 
+library(plotly) 
+# Sample data 
+fruits <- c("Apple","Banana","Cherry","Date","Elderberry") 
+values <- c(10,15,8,12,5) 
+# PIE CHART 
+ 
+ 50 
+III YEAR, II SEM, Department of CSE(AI & ML) Data Visualization Lab  
+ 
+plot_ly(labels=fruits, values=values, type='pie') %>% 
+config(toImageButtonOptions=list(format="png", filename="Pie_Chart")) 
+Output:
+
+
+experiment 9:
+Description: 
+A table chart is a structured, grid-based way of displaying data in rows and columns, 
+similar to a spreadsheet. 
+It organizes information clearly so users can read exact values instead of visual estimates. 
+What Table Charts Show 
+• Exact numerical values 
+• Comparisons across categories 
+• Summary statistics or raw data 
+• Categorical and numeric information together 
+How Table Charts Work 
+1. Rows represent observations, records, or categories. 
+2. Columns represent variables or attributes. 
+3. Headers label the columns, making the table easy to interpret. 
+4. Data is arranged in a grid, often with formatting like borders, shading, or alignment. 
+When Table Charts Are Useful 
+• When exact values are important 
+• When displaying datasets with multiple variables 
+• When visual summaries (plots) lose detail 
+• For presenting results in reports or dashboards 
+Strengths 
+• Shows precise data 
+• Easy to compare values at a glance 
+• Simple and universal format 
+Limitations 
+• Not as visually intuitive as graphs 
+• Hard to read for large datasets 
+• Cannot show trends or patterns as effectively as plots 
+15. Use some sample data and implement Table chart in R. 
+ 54 
+III YEAR, II SEM, Department of CSE(AI & ML) Data Visualization Lab  
+ 
+Program: 
+library(plotly) 
+# Sample data 
+months <- c("Jan","Feb","Mar","Apr","May","Jun") 
+sales <- c(150, 200, 170, 220, 180, 210) 
+# TABLE CHART 
+plot_ly( 
+type='table', 
+header=list(values=c("Month","Sales"), 
+align="center", 
+fill=list(color='lightblue')), 
+cells=list(values=list(months,sales), 
+align="center", 
+fill=list(color='lightyellow')) 
+) %>% 
+config(toImageButtonOptions=list(format="png", filename="Table_Chart")) 
+Output:
+
+
+b.b)Load air quality dataset in R and visualize ozone concentration in air. (bargraph)
+Program: 
+# Load the built-in dataset 
+data("airquality") 
+# View first few rows (optional) 
+head(airquality) 
+# Histogram of Ozone Concentration 
+hist(airquality$Ozone, 
+main = "Histogram of Ozone Concentration", 
+xlab = "Ozone (ppb)", 
+col = "skyblue", 
+border = "black") 
+19 
+III YEAR, II SEM, Department of CSE(AI & ML) Data Visualization Lab  
+ 
+Output:
+
+experiment 10:
+
+
+Description: 
+A polar chart (also called a radar or circular chart) displays data in a circular coordinate 
+system instead of the usual X–Y grid. 
+Values are plotted as points based on their angle (direction) and distance from the center, 
+then connected to form a shape. 
+What Polar Charts Show 
+• Multidimensional data 
+• Patterns, strengths, and weaknesses across categories 
+• Comparison of multiple variables simultaneously 
+How Polar Charts Work 
+1. Each category is assigned an angle around the circle. 
+2. Values are plotted as the radius (distance from the center). 
+3. Points are connected to form a polygon-like shape. 
+4. Multiple groups can be plotted for comparison. 
+When Polar Charts Are Useful 
+• Visualizing performance metrics 
+• Showing relationships across multiple categories 
+• Comparing multiple groups on the same scale 
+• Representing cyclic data (e.g., wind direction, time-of-day patterns) 
+Strengths 
+• Great for visual comparisons 
+• Easy to read symmetry and imbalance 
+• Shows multidimensional patterns effectively 
+Limitations 
+• Hard to interpret with too many categories 
+• Overlapping shapes can reduce clarity 
+14. Use some sample data and implement Polar chart in R. 
+Program: 
+ 52 
+III YEAR, II SEM, Department of CSE(AI & ML) Data Visualization Lab  
+ 
+library(plotly) 
+# Sample data 
+fruits <- c("Apple","Banana","Cherry","Date","Elderberry") 
+values <- c(10,15,8,12,5) 
+# POLAR CHART (radar/spider) 
+plot_ly( 
+type='scatterpolar', 
+r=values, 
+theta=fruits, 
+fill='toself' 
+) %>% 
+layout(polar=list(radialaxis=list(visible=TRUE))) %>% 
+config(toImageButtonOptions=list(format="png", filename="Polar_Chart")) 
+Output: 
